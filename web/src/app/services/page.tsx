@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { ServicesSection } from "@/components/sections/ServicesSection";
-import { TechnologiesSection } from "@/components/sections/TechnologiesSection";
+import { ServiceMatrixSection } from "@/components/sections/ServiceMatrixSection";
+import { TechNetworkSection } from "@/components/sections/TechNetworkSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
 import { serviceCategories } from "@/data/services";
@@ -28,9 +28,9 @@ export default function ServicesPage() {
           })),
         )}
       />
-      <div className="h-24 md:h-32" aria-hidden />
-      <ServicesSection />
-      <TechnologiesSection />
+      <div className="h-12 md:h-16" aria-hidden />
+      <ServiceMatrixSection />
+      <TechNetworkSection />
     </>
   );
 }
