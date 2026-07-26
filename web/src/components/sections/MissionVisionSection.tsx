@@ -2,7 +2,9 @@
 
 import { motion } from "framer-motion";
 import { Compass, Target } from "lucide-react";
-import { fadeUp, staggerContainer, viewportOnce } from "@/lib/motion";
+import { viewportOnce } from "@/lib/motion";
+
+const customEasing = [0.32, 0.72, 0, 1];
 
 const blocks = [
   {
@@ -19,33 +21,32 @@ const blocks = [
 
 export function MissionVisionSection() {
   return (
-    <section className="relative py-28 sm:py-36">
-      <div className="mx-auto max-w-6xl px-6">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-          variants={staggerContainer(0.15, 0.1)}
-          className="grid grid-cols-1 gap-5 md:grid-cols-2"
-        >
-          {blocks.map((block) => (
+    <section className="relative py-32 md:py-48">
+      <div className="mx-auto max-w-[1400px] px-6">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {blocks.map((block, i) => (
             <motion.div
               key={block.label}
-              variants={fadeUp}
-              className="glass rounded-2xl p-8 md:p-10"
+              initial={{ opacity: 0, y: 40, filter: "blur(12px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              viewport={viewportOnce}
+              transition={{ duration: 1, delay: 0.1 * i, ease: customEasing }}
+              className="rounded-[2rem] bg-white/[0.03] p-2 ring-1 ring-white/10"
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5">
-                <block.icon size={20} className="text-accent-blue" />
+              <div className="flex h-full flex-col rounded-[calc(2rem-0.5rem)] bg-black/40 p-10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] backdrop-blur-2xl">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]">
+                  <block.icon size={24} strokeWidth={1.5} className="text-accent-blue" />
+                </div>
+                <h2 className="mt-8 font-display text-3xl font-medium tracking-tight">
+                  {block.label}
+                </h2>
+                <p className="mt-4 text-lg leading-relaxed text-foreground-muted">
+                  {block.text}
+                </p>
               </div>
-              <h2 className="mt-6 font-display text-2xl font-medium">
-                {block.label}
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-foreground-muted">
-                {block.text}
-              </p>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

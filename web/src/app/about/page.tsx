@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
-import { IntroSection } from "@/components/sections/IntroSection";
-import { PhilosophySection } from "@/components/sections/PhilosophySection";
-import { MissionVisionSection } from "@/components/sections/MissionVisionSection";
-import { CoreValuesSection } from "@/components/sections/CoreValuesSection";
-import { FounderSection } from "@/components/sections/FounderSection";
-import { WorkingPrinciplesSection } from "@/components/sections/WorkingPrinciplesSection";
-import { WhyChooseUsSection } from "@/components/sections/WhyChooseUsSection";
-import { IndustriesSection } from "@/components/sections/IndustriesSection";
-import { FutureVisionSection } from "@/components/sections/FutureVisionSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/seo";
+
+// New Elite Sections
+import { CinematicAboutHero } from "@/components/sections/about/CinematicAboutHero";
+import { GaplessDNABento } from "@/components/sections/about/GaplessDNABento";
+import { PinnedPhilosophy } from "@/components/sections/about/PinnedPhilosophy";
+import { CtaSection } from "@/components/sections/CtaSection";
 
 export const metadata: Metadata = {
   title: "About",
@@ -19,23 +16,25 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <>
+    <main className="overflow-x-hidden w-full max-w-full bg-background selection:bg-white/20 selection:text-white">
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
           { name: "About", path: "/about" },
         ])}
       />
-      <div className="h-24 md:h-32" aria-hidden />
-      <IntroSection />
-      <PhilosophySection />
-      <MissionVisionSection />
-      <CoreValuesSection />
-      <FounderSection />
-      <WorkingPrinciplesSection />
-      <WhyChooseUsSection />
-      <IndustriesSection />
-      <FutureVisionSection />
-    </>
+      
+      {/* 1. Attention: Cinematic Hero */}
+      <CinematicAboutHero />
+
+      {/* 2. Interest: The DNA Bento (Core Values + Principles) */}
+      <GaplessDNABento />
+
+      {/* 3. Desire: Pinned Scroll Philosophy & Founder */}
+      <PinnedPhilosophy />
+
+      {/* 4. Action: Massive CTA */}
+      <CtaSection />
+    </main>
   );
 }

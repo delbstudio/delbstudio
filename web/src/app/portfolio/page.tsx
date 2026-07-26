@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PortfolioIntroSection } from "@/components/sections/PortfolioIntroSection";
+import { PortfolioVaultSection } from "@/components/sections/PortfolioVaultSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
@@ -18,8 +18,8 @@ export default function PortfolioPage() {
           { name: "Work", path: "/portfolio" },
         ])}
       />
-      <div className="h-24 md:h-32" aria-hidden />
-      <PortfolioIntroSection />
+      <div className="h-12 md:h-16" aria-hidden />
+      <PortfolioVaultSection />
     </>
   );
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { ContactFormSection } from "@/components/sections/ContactFormSection";
-import { ContactExpectationsSection } from "@/components/sections/ContactExpectationsSection";
+import { ContactBentoSection } from "@/components/sections/ContactBentoSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { CtaSection } from "@/components/sections/CtaSection";
 import { faqItems } from "@/data/faq";
@@ -23,9 +22,8 @@ export default function ContactPage() {
           { name: "Contact", path: "/contact" },
         ])}
       />
-      <div className="h-24 md:h-32" aria-hidden />
-      <ContactFormSection />
-      <ContactExpectationsSection />
+      <div className="h-12 md:h-16" aria-hidden />
+      <ContactBentoSection />
       <FaqSection />
       <CtaSection headingLevel="h2" />
     </>
